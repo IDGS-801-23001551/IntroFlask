@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../static/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <title>Cinepolis</title>
+</head>
+<body style="background-image: url(/static/Imagenes/FondoCinepolis.jpg);background-size: cover; background-repeat: no-repeat;">
+<h1 style="color: aliceblue; text-align: center ;">CINEPOLIS</h1>
+
+<div class="container mt-5 pt-4">
+
+   {% if error %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endif %}
+
+
+  <div class="row">
+
+    <div class="col-md-6" style="color: aliceblue;">
+      {% import "macros.html" as macros %}
+      <form action="/cinepolis" method="post">
+        {{ form.csrf_token }}
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+          {{ macros.campoNuevo(form.nombre, class="form-control") }}
+          {{ macros.campoNuevo(form.cantidadCompradores, class="form-control") }}
+          {{ macros.opcion(form.tarjetaCinepolis) }}
+          {{ macros.campoNuevo(form.boletos, class="form-control") }}
+        </div>
+
+        <button class="btn btn-primary">Procesar</button>
+      </form>
+    </div>
+
+    <div class="col-md-6 d-flex align-items-start" style="color: aliceblue;">
+      <div class="border rounded p-4 w-100">
+        <h4>Total a pagar:</h4>
+        <h2 class="text-primary">$ {{ total }}</h2>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../static/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

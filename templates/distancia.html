@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{%block content%}
+{%import "macros.html" as macros%}
+<h1>Distancia entre dos puntos</h1>
+<form action="/distancia" method="post">
+
+ <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    
+    <div class="mb-3">
+        <h3>Cordenada del primer punto</h3>
+        {{macros.datos("X1","Ingresa la cordenada X1")}}
+        {{macros.datos("Y1","Ingresa la cordenada Y1")}}
+    </div>
+    <div class="mb-3">
+        <h3>Cordenada del segundo punto</h3>
+        {{macros.datos("X2","Ingresa la cordenada X2")}}
+        {{macros.datos("Y2","Ingresa la cordenada Y2")}}
+    </div>
+
+    
+    
+<button class="btn btn-primary" value="Calcular"> Calcular </button>
+<h1>distancia: {{d}}</h1>
+
+{%endblock%}

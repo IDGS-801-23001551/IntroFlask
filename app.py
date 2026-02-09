@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 from flask import flash
 from flask_wtf.csrf import CSRFProtect
-
+import math
 import forms
 
 app = Flask(__name__)
@@ -25,6 +25,8 @@ def operas1():
         n2=request.form.get('n2')
         res=float(n1)+float(n2)
     return render_template("operasBas.html",n1=n1,n2=n2,res=res)
+
+
 
 @app.route("/resultado",methods=['GET','POST'])
 def resultado():
@@ -85,6 +87,55 @@ def operas():
 <input type"=text" id="name name="name" requiered>
 </form> 
 '''
+
+@app.route("/distancia", methods=['GET','POST'])
+def distancia():
+    x1=0
+    x2=0
+    y1=0
+    y2=0
+    d=0
+    if request.method=="POST":
+        x1=int(request.form.get('X1'))
+        x2=int(request.form.get('X2'))
+        y1=int(request.form.get('Y1'))
+        y2=int(request.form.get('Y2'))  
+        d=math.sqrt((x2-x1)*(x2-x1)+(y2-y1)*(y2-y1))
+    return render_template("distancia.html",d=d)
+
+@app.route("/cinepolis",methods=['GET','POST'])
+def cine():
+    nombre=""
+    cantidadCompradores=""
+    tarjetaCinepolis=""
+    boletos=""
+    total=0
+    error=None
+    cinepolis_class=forms.CinepolisForm(request.form)
+    if request.method=="POST":
+        nombre=cinepolis_class.nombre.data
+        cantidadCompradores=cinepolis_class.cantidadCompradores.data
+        tarjetaCinepolis=cinepolis_class.tarjetaCinepolis.data
+        boletos=cinepolis_class.boletos.data
+    if boletos> (cantidadCompradores*7):
+        error="Solo se puede comprar 7 boletos por persona"
+        return render_template("cinepolis.html",form=cinepolis_class,nombre=nombre,
+                           cantidadCompradores=cantidadCompradores,tarjetaCinepolis=tarjetaCinepolis,
+                           boletos=boletos,total=total, error=error)
+    else:
+        total=boletos*12.000
+        if boletos >=3 and boletos<=5:
+            total=total-(total*0.10)
+        elif boletos>5:
+            total=total-(total*0.15)
+        if tarjetaCinepolis=="true":
+            total=total-(total*0.10)
+    return render_template("cinepolis.html", form=cinepolis_class,nombre=nombre,
+                           cantidadCompradores=cantidadCompradores,tarjetaCinepolis=tarjetaCinepolis,
+                           boletos=boletos,total=total)
+
+
+
 
 if __name__ == "__main__":
     csrf.init_app(app)
